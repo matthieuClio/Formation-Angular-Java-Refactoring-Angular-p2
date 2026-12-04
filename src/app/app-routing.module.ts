@@ -6,6 +6,7 @@ import { CountryComponent } from "./pages/country/country.component";
 
 // Test
 import { BuildChartComponent } from './components/build-chart/build-chart.component';
+import { BuildPieChartComponent } from './components/build-pie-chart/build-pie-chart.component';
 
 const routes: Routes = [
   {
@@ -18,7 +19,7 @@ const routes: Routes = [
   },
     {
     path: 'test',
-    component: BuildChartComponent,
+    component: BuildPieChartComponent,
   },
 
   {
