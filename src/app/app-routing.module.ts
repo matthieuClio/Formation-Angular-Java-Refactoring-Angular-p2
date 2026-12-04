@@ -4,6 +4,9 @@ import { HomeComponent } from './pages/home/home.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { CountryComponent } from "./pages/country/country.component";
 
+// Test
+import { BuildChartComponent } from './components/build-chart/build-chart.component';
+
 const routes: Routes = [
   {
     path: '',
@@ -12,6 +15,10 @@ const routes: Routes = [
   {
     path : 'country/:countryName',
     component : CountryComponent
+  },
+    {
+    path: 'test',
+    component: BuildChartComponent,
   },
 
   {
