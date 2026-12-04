@@ -111,24 +111,62 @@ composants)
 ● README.md documente installation/structure/décisions 
 ● ARCHITECTURE.md présent et compréhensible
 
+# Proposition d'arborescence
+-> src
+    -> app
+        -> pages (Il servira à regrouper les différentes pages du site).
+        -> services (Il servira à séparer les différents services comme les appels API et autres, des composants ou des pages).
+        -> components (Permettra de pouvoir réutiliser dans les différentes pages certaines fonctionnalités).
+        -> layouts (mise en page réutilisable, par exemple un header ou un footer).
+
 # Mauvaises pratiques
 
-## Ecriture
-Manque de commentaire (aucun commentaire dans le code actuel).
-TypeScript : trop de any
-console.log() dans la version final
-
-## Layout
-Il n'y a pas de layout pour les différentes pages.
-
-## Architecture
+## Architecture - 1
 Il semble ne pas y avoir de design pattern bien défini.
 
-### Composant
-Les composants doivent être placés dans un dossier component de manière à pourvoir les réutiliser dans d'autres pages.
-
-### Service
+## Service - 2
 Les éléments comme les appels HTTP doivent être dans des services.
 
-### Structure html
-Avoir une structure permettant d'intégrer le côté responsive.
+Actuellement, il se trouve dans le component home :
+export class HomeComponent implements OnInit {
+    ...
+    ...
+    ngOnInit() {
+        this.http.get<any[]>(this.olympicUrl).pipe().subscribe(
+        (data) => {
+            console.log(`Liste des données : ${JSON.stringify(data)}`);
+            if (data && data.length > 0) {
+            this.totalJOs = Array.from(new Set(data.map((i: any) => i.participations.map((f: any) => f.year)).flat())).length;
+            const countries: string[] = data.map((i: any) => i.country);
+            this.totalCountries = countries.length;
+            const medals = data.map((i: any) => i.participations.map((i: any) => (i.medalsCount)));
+            const sumOfAllMedalsYears = medals.map((i) => i.reduce((acc: any, i: any) => acc + i, 0));
+            this.buildPieChart(countries, sumOfAllMedalsYears);
+            }
+        },
+        (error:HttpErrorResponse) => {
+            console.log(`erreur : ${error}`);
+            this.error = error.message
+        }
+        )
+    }
+}
+
+## Composant - 3
+Les composants doivent être placés dans un dossier component de manière à pourvoir les réutiliser dans d'autres pages.
+Actuellement, arborescence est la suivante :
+Pages :
+-> country
+-> home
+-> not-found
+
+## Layout - 4
+Il n'y a pas de layout pour les différentes pages.
+
+## Ecriture - 5
+Manque de commentaire (aucun commentaire dans le code actuel).
+TypeScript : trop de any ; Exemple : this.totalJOs = Array.from(new Set(data.map((i: any) => i.participations.map((f: any) => f.year)).flat())).length;
+console.log() dans la version final ; Exemple : console.log(`Liste des données : ${JSON.stringify(data)}`);
+
+## Structure html - 6
+Avoir une structure permettant d'intégrer le côté responsive plus facilement.
