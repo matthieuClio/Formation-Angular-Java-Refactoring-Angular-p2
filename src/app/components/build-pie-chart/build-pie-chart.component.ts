@@ -1,6 +1,5 @@
 // Angular
 import { Component } from '@angular/core';
-
 // Router
 import { Router } from '@angular/router';
 
@@ -15,16 +14,13 @@ import Chart from 'chart.js/auto';
   styleUrl: './build-pie-chart.component.scss'
 })
 export class BuildPieChartComponent {
-
-  constructor (private router: Router) {}
-
+  // Properties
   public pieChart!: Chart<"pie", number[], string>;
 
-  // Test
-  // ngOnInit () {
-  //   this.buildPieChart( ['paris', 'londre', 'test'], [30, 50, 60]);
-  // }
+  // Constructor
+  constructor (private router: Router) {}
 
+  // Generate Pie Chart
   buildPieChart(countries: string[], sumOfAllMedalsYears: number[]) {
     const pieChart = new Chart("DashboardPieChart", {
       type: 'pie',
