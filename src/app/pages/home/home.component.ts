@@ -1,10 +1,17 @@
+// Angular
+import { Component, OnInit, ViewChild, inject } from '@angular/core';
+
 // Http
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-// Angular
-import { Component, OnInit, ViewChild } from '@angular/core';
 
 // Components
 import { BuildPieChartComponent } from 'src/app/components/build-pie-chart/build-pie-chart.component';
+
+// Services
+import { DataService } from 'src/app/services/data.service';
+
+// Models
+import { Olympic } from 'src/app/models/olympic-data.model';
 
 @Component({
   selector: 'app-home',
@@ -15,8 +22,10 @@ export class HomeComponent implements OnInit {
   // Get BuildPieChartComponent instance
   @ViewChild(BuildPieChartComponent) pieChartObj!: BuildPieChartComponent;
 
+  // Data service
+  private dataServiceObj = inject(DataService);
+
   // Properties
-  private olympicUrl = './assets/mock/olympic.json';
   public totalCountries: number = 0;
   public totalJOs: number = 0;
   public error!:string;
@@ -27,24 +36,23 @@ export class HomeComponent implements OnInit {
 
   // Initialization
   ngOnInit() {
-    // Get data
-    this.http.get<any[]>(this.olympicUrl).pipe().subscribe(
+
+    this.dataServiceObj.getOlympicData().subscribe(
       (data) => {
-        console.log(`Liste des données : ${JSON.stringify(data)}`);
         if (data && data.length > 0) {
-          this.totalJOs = Array.from(new Set(data.map((i: any) => i.participations.map((f: any) => f.year)).flat())).length;
-          const countries: string[] = data.map((i: any) => i.country);
+          this.totalJOs = Array.from(new Set(data.map((element: Olympic) => element.participations.map((element) => element.year)).flat())).length;
+          const countries: string[] = data.map((element) => element.country);
           this.totalCountries = countries.length;
-          const medals = data.map((i: any) => i.participations.map((i: any) => (i.medalsCount)));
-          const sumOfAllMedalsYears = medals.map((i) => i.reduce((acc: any, i: any) => acc + i, 0));
+          const medals = data.map((element) => element.participations.map((element) => (element.medalsCount)));
+          const sumOfAllMedalsYears = medals.map((element) => element.reduce((acc, i) => acc + i, 0));
           this.pieChartObj.buildPieChart(countries, sumOfAllMedalsYears);
         }
       },
       (error:HttpErrorResponse) => {
+
         console.log(`erreur : ${error}`);
         this.error = error.message
       }
-    )
+    );
   }
 }
-
