@@ -1,8 +1,9 @@
-import {HttpClient, HttpErrorResponse} from '@angular/common/http';
-import {Component, OnInit} from '@angular/core';
-import {ActivatedRoute, ParamMap, Router} from '@angular/router';
-import Chart from 'chart.js/auto';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 
+// Components
+import { BuildChartComponent } from 'src/app/components/build-chart/build-chart.component';
 
 @Component({
   selector: 'app-country',
@@ -10,17 +11,22 @@ import Chart from 'chart.js/auto';
   styleUrls: ['./country.component.scss']
 })
 export class CountryComponent implements OnInit {
+  // Get BuildChartComponent instance
+  @ViewChild(BuildChartComponent) buildChartObj!: BuildChartComponent;
+
+  // Properties
   private olympicUrl = './assets/mock/olympic.json';
-  public lineChart!: Chart<"line", string[], number>;
   public titlePage: string = '';
   public totalEntries: any = 0;
   public totalMedals: number = 0;
   public totalAthletes: number = 0;
   public error!: string;
 
+  // Constructor
   constructor(private route: ActivatedRoute, private router: Router, private http: HttpClient) {
   }
 
+  // Initialization
   ngOnInit() {
     let countryName: string | null = null
     this.route.paramMap.subscribe((param: ParamMap) => countryName = param.get('countryName'));
@@ -36,32 +42,12 @@ export class CountryComponent implements OnInit {
           this.totalMedals = medals.reduce((accumulator: any, item: any) => accumulator + parseInt(item), 0);
           const nbAthletes = selectedCountry?.participations.map((i: any) => i.athleteCount.toString()) ?? []
           this.totalAthletes = nbAthletes.reduce((accumulator: any, item: any) => accumulator + parseInt(item), 0);
-          this.buildChart(years, medals);
+          this.buildChartObj.buildChart(years, medals);
         }
       },
       (error: HttpErrorResponse) => {
         this.error = error.message
       }
     );
-  }
-
-  buildChart(years: number[], medals: string[]) {
-    const lineChart = new Chart("countryChart", {
-      type: 'line',
-      data: {
-        labels: years,
-        datasets: [
-          {
-            label: "medals",
-            data: medals,
-            backgroundColor: '#0b868f'
-          },
-        ]
-      },
-      options: {
-        aspectRatio: 2.5
-      }
-    });
-    this.lineChart = lineChart;
   }
 }
