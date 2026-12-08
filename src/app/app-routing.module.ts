@@ -17,11 +17,6 @@ const routes: Routes = [
     path : 'country/:countryName',
     component : CountryComponent
   },
-    {
-    path: 'test',
-    component: BuildPieChartComponent,
-  },
-
   {
     path : 'not-found',
     component : NotFoundComponent

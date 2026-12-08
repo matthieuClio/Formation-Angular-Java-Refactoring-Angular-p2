@@ -12,13 +12,10 @@ import Chart from 'chart.js/auto';
   styleUrl: './build-chart.component.scss'
 })
 export class BuildChartComponent {
+  // Properties
   public lineChart!: Chart<"line", string[], number>;
-
-  // TEST
-  // ngOnInit() {
-  //   this.buildChart([50, 40, 30], ['Fr', 'en', 'af']);
-  // }
   
+  // Generate Chart
   buildChart(years: number[], medals: string[]) {
     const lineChart = new Chart("countryChart", {
       type: 'line',
