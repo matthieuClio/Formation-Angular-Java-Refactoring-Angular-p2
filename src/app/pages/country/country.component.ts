@@ -1,9 +1,21 @@
+// Angular
+import { Component, OnInit, ViewChild, inject } from '@angular/core';
+
+// Http
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, ViewChild } from '@angular/core';
+
+// Router
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 
 // Components
 import { BuildChartComponent } from 'src/app/components/build-chart/build-chart.component';
+
+// Service
+import { DataService } from 'src/app/services/data.service';
+
+// Models
+import { Olympic } from 'src/app/models/olympic-data.model';
+
 
 @Component({
   selector: 'app-country',
@@ -14,10 +26,12 @@ export class CountryComponent implements OnInit {
   // Get BuildChartComponent instance
   @ViewChild(BuildChartComponent) buildChartObj!: BuildChartComponent;
 
+  // Data service
+  private dataServiceObj = inject(DataService);
+
   // Properties
-  private olympicUrl = './assets/mock/olympic.json';
-  public titlePage: string = '';
-  public totalEntries: any = 0;
+  public titlePage: string | undefined = '';
+  public totalEntries= 0;
   public totalMedals: number = 0;
   public totalAthletes: number = 0;
   public error!: string;
@@ -28,20 +42,22 @@ export class CountryComponent implements OnInit {
 
   // Initialization
   ngOnInit() {
+
     let countryName: string | null = null
     this.route.paramMap.subscribe((param: ParamMap) => countryName = param.get('countryName'));
-    this.http.get<any[]>(this.olympicUrl).pipe().subscribe(
+
+    this.dataServiceObj.getOlympicData().subscribe(
       (data) => {
         if (data && data.length > 0) {
-          const selectedCountry = data.find((i: any) => i.country === countryName);
-          this.titlePage = selectedCountry.country;
-          const participations = selectedCountry?.participations.map((i: any) => i);
+          const selectedCountry = data.find((element: Olympic) => element.country === countryName);
+          this.titlePage = selectedCountry?.country;
+          const participations = selectedCountry?.participations.map((element) => element);
           this.totalEntries = participations?.length ?? 0;
-          const years = selectedCountry?.participations.map((i: any) => i.year) ?? [];
-          const medals = selectedCountry?.participations.map((i: any) => i.medalsCount.toString()) ?? [];
-          this.totalMedals = medals.reduce((accumulator: any, item: any) => accumulator + parseInt(item), 0);
-          const nbAthletes = selectedCountry?.participations.map((i: any) => i.athleteCount.toString()) ?? []
-          this.totalAthletes = nbAthletes.reduce((accumulator: any, item: any) => accumulator + parseInt(item), 0);
+          const years = selectedCountry?.participations.map((element) => element.year) ?? [];
+          const medals = selectedCountry?.participations.map((element) => element.medalsCount.toString()) ?? [];
+          this.totalMedals = medals.reduce((accumulator, item) => accumulator + parseInt(item), 0);
+          const nbAthletes = selectedCountry?.participations.map((element) => element.athleteCount.toString()) ?? []
+          this.totalAthletes = nbAthletes.reduce((accumulator, item) => accumulator + parseInt(item), 0);
           this.buildChartObj.buildChart(years, medals);
         }
       },
@@ -49,5 +65,6 @@ export class CountryComponent implements OnInit {
         this.error = error.message
       }
     );
+
   }
 }
