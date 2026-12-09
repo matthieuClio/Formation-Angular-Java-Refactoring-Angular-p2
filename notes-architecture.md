@@ -119,6 +119,20 @@ composants)
         -> components (Permettra de pouvoir réutiliser dans les différentes pages certaines fonctionnalités).
         -> layouts (mise en page réutilisable, par exemple un header ou un footer).
 
+# Evolution de l'arborescence 
+-> src
+    -> app
+        -> pages
+            -> country (page country)
+            -> home (page home)
+        -> services
+            -> data (récupère les données)
+        -> components
+            -> build-chart (génère un graphique linéaire)
+            -> build-pie-chart (génère un graphique circulaire)
+        -> models (emplacement où se trouveront les types et interfaces)
+            -> olympic-data (explique le type de données récupérés)
+
 # Mauvaises pratiques
 
 ## Architecture - 1
