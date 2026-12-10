@@ -1,8 +1,11 @@
 // Angular
-import { Component, OnInit, ViewChild, inject } from '@angular/core';
+import { Component, OnInit, ViewChild, inject, DestroyRef } from '@angular/core';
+
+// Angular destroy observables
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 // Http
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 
 // Components
 import { BuildPieChartComponent } from 'src/app/components/build-pie-chart/build-pie-chart.component';
@@ -24,6 +27,8 @@ export class HomeComponent implements OnInit {
 
   // Data service
   private dataServiceObj = inject(DataService);
+  // Destroy observable
+  private destroyRef = inject(DestroyRef);
 
   // Properties
   public totalCountries: number = 0;
@@ -31,16 +36,13 @@ export class HomeComponent implements OnInit {
   public error!:string;
   public titlePage: string = "Medals per Country";
 
-  // Constructor
-  constructor(private http:HttpClient) {}
-
   // Initialization
   ngOnInit() {
 
-    this.dataServiceObj.getOlympicData().subscribe(
+    this.dataServiceObj.getOlympicData().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(
       (data) => {
         if (data && data.length > 0) {
-          this.totalJOs = Array.from(new Set(data.map((element: Olympic) => element.participations.map((element) => element.year)).flat())).length;
+          this.totalJOs = Array.from(new Set(data.map((element: OlympicModel) => element.participations.map((element) => element.year)).flat())).length;
           const countries: string[] = data.map((element) => element.country);
           this.totalCountries = countries.length;
           const medals = data.map((element) => element.participations.map((element) => (element.medalsCount)));
