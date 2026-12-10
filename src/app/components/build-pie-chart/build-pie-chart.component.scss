@@ -1,6 +1,22 @@
+// Desktop version
 .pieChart-container {
+    margin: auto;
     display: flex;
     justify-content: center;
-    width: 100%;
-    height: 100vh;
+    width: 700px;
+    height: 700px;
+}
+// Tablet version
+@media screen and (min-width: 768px) and (max-width: 992px) {
+    .pieChart-container {
+        width: 500px;
+        height: 500px;
+    }
+}
+// Mobile version
+@media screen and (max-width: 767px) {
+    .pieChart-container {
+        width: 300px;
+        height: 300px;
+    }
 }
