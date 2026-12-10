@@ -1,10 +1,10 @@
 // Olympic data model
-export interface Olympic {
+export interface OlympicModel {
   country: string;
   id: number;
-  participations: Participations[];
+  participations: ParticipationsModel[];
 }
-interface Participations {
+interface ParticipationsModel {
   athleteCount: number;
   city: string;
   id: number

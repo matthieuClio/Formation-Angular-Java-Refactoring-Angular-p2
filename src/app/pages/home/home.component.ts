@@ -14,7 +14,7 @@ import { BuildPieChartComponent } from 'src/app/components/build-pie-chart/build
 import { DataService } from 'src/app/services/data.service';
 
 // Models
-import { Olympic } from 'src/app/models/olympic-data.model';
+import { OlympicModel } from 'src/app/models/olympic-data.model';
 
 @Component({
   selector: 'app-home',
@@ -42,7 +42,7 @@ export class HomeComponent implements OnInit {
     this.dataServiceObj.getOlympicData().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(
       (data) => {
         if (data && data.length > 0) {
-          this.totalJOs = Array.from(new Set(data.map((element: Olympic) => element.participations.map((element) => element.year)).flat())).length;
+          this.totalJOs = Array.from(new Set(data.map((element: OlympicModel) => element.participations.map((element) => element.year)).flat())).length;
           const countries: string[] = data.map((element) => element.country);
           this.totalCountries = countries.length;
           const medals = data.map((element) => element.participations.map((element) => (element.medalsCount)));

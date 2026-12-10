@@ -2,10 +2,10 @@
 import { Injectable } from '@angular/core';
 
 // Http
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 
 // Models
-import { Olympic } from '../models/olympic-data.model';
+import { OlympicModel } from '../models/olympic-data.model';
 
 @Injectable({
   providedIn: 'root'
@@ -26,6 +26,6 @@ export class DataService {
 
   // Get Olympic data
   getOlympicData () {
-    return this.http.get<Olympic[]>(this.olympicUrl);
+    return this.http.get<OlympicModel[]>(this.olympicUrl);
   }
 }

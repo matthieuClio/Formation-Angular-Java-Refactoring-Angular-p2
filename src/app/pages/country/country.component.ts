@@ -1,11 +1,14 @@
 // Angular
-import { Component, OnInit, ViewChild, inject } from '@angular/core';
+import { Component, OnInit, ViewChild, inject, DestroyRef } from '@angular/core';
+
+// Angular destroy observables
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 // Http
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 
 // Router
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 
 // Components
 import { BuildChartComponent } from 'src/app/components/build-chart/build-chart.component';
@@ -14,7 +17,7 @@ import { BuildChartComponent } from 'src/app/components/build-chart/build-chart.
 import { DataService } from 'src/app/services/data.service';
 
 // Models
-import { Olympic } from 'src/app/models/olympic-data.model';
+import { OlympicModel } from 'src/app/models/olympic-data.model';
 
 
 @Component({
@@ -28,6 +31,8 @@ export class CountryComponent implements OnInit {
 
   // Data service
   private dataServiceObj = inject(DataService);
+  // Destroy observable
+  private destroyRef = inject(DestroyRef);
 
   // Properties
   public titlePage: string | undefined = '';
@@ -37,7 +42,7 @@ export class CountryComponent implements OnInit {
   public error!: string;
 
   // Constructor
-  constructor(private route: ActivatedRoute, private router: Router, private http: HttpClient) {
+  constructor(private route: ActivatedRoute) {
   }
 
   // Initialization
@@ -46,10 +51,10 @@ export class CountryComponent implements OnInit {
     let countryName: string | null = null
     this.route.paramMap.subscribe((param: ParamMap) => countryName = param.get('countryName'));
 
-    this.dataServiceObj.getOlympicData().subscribe(
+    this.dataServiceObj.getOlympicData().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(
       (data) => {
         if (data && data.length > 0) {
-          const selectedCountry = data.find((element: Olympic) => element.country === countryName);
+          const selectedCountry = data.find((element: OlympicModel) => element.country === countryName);
           this.titlePage = selectedCountry?.country;
           const participations = selectedCountry?.participations.map((element) => element);
           this.totalEntries = participations?.length ?? 0;
@@ -65,6 +70,5 @@ export class CountryComponent implements OnInit {
         this.error = error.message
       }
     );
-
   }
 }
