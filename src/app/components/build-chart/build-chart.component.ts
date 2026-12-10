@@ -30,7 +30,9 @@ export class BuildChartComponent {
         ]
       },
       options: {
-        aspectRatio: 2.5
+        responsive: true,
+        maintainAspectRatio: true,
+        aspectRatio: 2
       }
     });
     this.lineChart = lineChart;
