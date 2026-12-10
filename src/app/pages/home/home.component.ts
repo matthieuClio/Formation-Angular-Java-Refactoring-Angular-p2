@@ -42,7 +42,7 @@ export class HomeComponent implements OnInit {
     this.dataServiceObj.getOlympicData().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(
       (data) => {
         if (data && data.length > 0) {
-          this.totalJOs = Array.from(new Set(data.map((element: OlympicModel) => element.participations.map((element) => element.year)).flat())).length;
+          this.totalJOs = Array.from(new Set(data.map((element: Olympic) => element.participations.map((element) => element.year)).flat())).length;
           const countries: string[] = data.map((element) => element.country);
           this.totalCountries = countries.length;
           const medals = data.map((element) => element.participations.map((element) => (element.medalsCount)));
