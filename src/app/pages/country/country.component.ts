@@ -1,5 +1,5 @@
 // Angular
-import { Component, OnInit, ViewChild, inject, DestroyRef } from '@angular/core';
+import { Component, OnInit, ViewChild, inject, DestroyRef, signal } from '@angular/core';
 
 // Angular destroy observables
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -26,15 +26,20 @@ import { OlympicModel } from 'src/app/models/olympic-data.model';
   styleUrls: ['./country.component.scss']
 })
 export class CountryComponent implements OnInit {
+  // Components
+  // ...
   // Get BuildChartComponent instance
   @ViewChild(BuildChartComponent) buildChartObj!: BuildChartComponent;
 
   // Data service
+  // ...
   private dataServiceObj = inject(DataService);
   // Destroy observable
   private destroyRef = inject(DestroyRef);
 
   // Properties
+  // ...
+  public isLoading = signal(true);
   public titlePage: string | undefined = '';
   public totalEntries= 0;
   public totalMedals: number = 0;
@@ -51,9 +56,12 @@ export class CountryComponent implements OnInit {
     let countryName: string | null = null
     this.route.paramMap.subscribe((param: ParamMap) => countryName = param.get('countryName'));
 
+    // Get data
     this.dataServiceObj.getOlympicData().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(
       (data) => {
         if (data && data.length > 0) {
+
+          // Build the Chart
           const selectedCountry = data.find((element: OlympicModel) => element.country === countryName);
           this.titlePage = selectedCountry?.country;
           const participations = selectedCountry?.participations.map((element) => element);
@@ -65,9 +73,16 @@ export class CountryComponent implements OnInit {
           this.totalAthletes = nbAthletes.reduce((accumulator, item) => accumulator + parseInt(item), 0);
           this.buildChartObj.buildChart(years, medals);
         }
+
+        // Stop the loader
+        this.isLoading.set(false);
       },
+
+      // Error management
       (error: HttpErrorResponse) => {
         this.error = error.message
+
+        this.isLoading.set(false);
       }
     );
   }
