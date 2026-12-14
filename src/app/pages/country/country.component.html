@@ -1,3 +1,8 @@
+<!-- Loader component -->
+@if(isLoading()) {
+  <app-loader></app-loader>
+}
+
 <div>
   <div>
     <div class="center">
@@ -20,7 +25,9 @@
   </div>
   <div class="chart-container wrapper-container">
     <div class="container">
-       <app-build-chart></app-build-chart>
+      <!-- Chart component -->
+      <app-build-chart></app-build-chart>
+
       <h2>Date</h2>
     </div>
   </div>

@@ -1,5 +1,5 @@
 // Angular
-import { Component, OnInit, ViewChild, inject, DestroyRef } from '@angular/core';
+import { Component, OnInit, ViewChild, inject, DestroyRef, signal } from '@angular/core';
 
 // Angular destroy observables
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -22,15 +22,20 @@ import { OlympicModel } from 'src/app/models/olympic-data.model';
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit {
+  // Components
+  // ...
   // Get BuildPieChartComponent instance
   @ViewChild(BuildPieChartComponent) pieChartObj!: BuildPieChartComponent;
 
   // Data service
+  // ...
   private dataServiceObj = inject(DataService);
   // Destroy observable
   private destroyRef = inject(DestroyRef);
 
   // Properties
+  // ...
+  public isLoading = signal(true); // For control the loader
   public totalCountries: number = 0;
   public totalJOs: number = 0;
   public error!:string;
@@ -39,9 +44,12 @@ export class HomeComponent implements OnInit {
   // Initialization
   ngOnInit() {
 
+    // Get data
     this.dataServiceObj.getOlympicData().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(
       (data) => {
         if (data && data.length > 0) {
+
+          // Build the pieChart
           this.totalJOs = Array.from(new Set(data.map((element: OlympicModel) => element.participations.map((element) => element.year)).flat())).length;
           const countries: string[] = data.map((element) => element.country);
           this.totalCountries = countries.length;
@@ -49,11 +57,18 @@ export class HomeComponent implements OnInit {
           const sumOfAllMedalsYears = medals.map((element) => element.reduce((acc, i) => acc + i, 0));
           this.pieChartObj.buildPieChart(countries, sumOfAllMedalsYears);
         }
+
+        // Stop the loader
+        this.isLoading.set(false);
       },
+      // Error management
       (error:HttpErrorResponse) => {
 
         console.log(`erreur : ${error}`);
         this.error = error.message
+
+        // Stop the loader
+        this.isLoading.set(false);
       }
     );
   }
