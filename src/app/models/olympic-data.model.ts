@@ -1,5 +1,5 @@
 // Olympic data model
-export interface OlympicModel {
+export interface OlympicDataModel {
   country: string;
   id: number;
   participations: ParticipationsModel[];

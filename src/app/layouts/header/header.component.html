@@ -1,0 +1,14 @@
+<div>
+    <div class="title-page">
+        <div>{{ details().mainTitle }}</div>
+    </div>
+
+    <div class="details">
+      @for (detail of details().secondaryTitle; track $index) {
+        <div>
+          <p>{{ detail.title }}</p>
+          <p>{{ detail.value }}</p>
+        </div>
+      }
+    </div>
+</div>

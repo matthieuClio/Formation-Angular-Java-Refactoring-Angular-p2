@@ -17,7 +17,8 @@ import { BuildChartComponent } from 'src/app/components/build-chart/build-chart.
 import { DataService } from 'src/app/services/data.service';
 
 // Models
-import { OlympicModel } from 'src/app/models/olympic-data.model';
+import { OlympicDataModel } from 'src/app/models/olympic-data.model';
+import { HeaderDetails } from 'src/app/models/header-details.model';
 
 
 @Component({
@@ -45,6 +46,10 @@ export class CountryComponent implements OnInit {
   public totalMedals: number = 0;
   public totalAthletes: number = 0;
   public error!: string;
+  public details: HeaderDetails = {
+    mainTitle: this.titlePage,
+    secondaryTitle: []
+  };
 
   // Constructor
   constructor(private route: ActivatedRoute) {
@@ -62,7 +67,7 @@ export class CountryComponent implements OnInit {
         if (data && data.length > 0) {
 
           // Build the Chart
-          const selectedCountry = data.find((element: OlympicModel) => element.country === countryName);
+          const selectedCountry = data.find((element: OlympicDataModel) => element.country === countryName);
           this.titlePage = selectedCountry?.country;
           const participations = selectedCountry?.participations.map((element) => element);
           this.totalEntries = participations?.length ?? 0;
@@ -72,6 +77,23 @@ export class CountryComponent implements OnInit {
           const nbAthletes = selectedCountry?.participations.map((element) => element.athleteCount.toString()) ?? []
           this.totalAthletes = nbAthletes.reduce((accumulator, item) => accumulator + parseInt(item), 0);
           this.buildChartObj.buildChart(years, medals);
+        }
+        this.details = {
+          mainTitle: this.titlePage,
+          secondaryTitle: [
+            {
+              title: 'Number of entries',
+              value: this.totalEntries
+            },
+            {
+              title: 'Total Number of medals',
+              value: this.totalMedals
+            },
+            {
+              title: 'Total Number of athletes',
+              value: this.totalAthletes
+            }
+          ]
         }
 
         // Stop the loader

@@ -14,7 +14,8 @@ import { BuildPieChartComponent } from 'src/app/components/build-pie-chart/build
 import { DataService } from 'src/app/services/data.service';
 
 // Models
-import { OlympicModel } from 'src/app/models/olympic-data.model';
+import { OlympicDataModel } from 'src/app/models/olympic-data.model';
+import { HeaderDetails } from 'src/app/models/header-details.model';
 
 @Component({
   selector: 'app-home',
@@ -24,7 +25,7 @@ import { OlympicModel } from 'src/app/models/olympic-data.model';
 export class HomeComponent implements OnInit {
   // Components
   // ...
-  // Get BuildPieChartComponent instance
+  // BuildPieChartCompoenet - Get BuildPieChartComponent instance
   @ViewChild(BuildPieChartComponent) pieChartObj!: BuildPieChartComponent;
 
   // Data service
@@ -40,6 +41,10 @@ export class HomeComponent implements OnInit {
   public totalJOs: number = 0;
   public error!:string;
   public titlePage: string = "Medals per Country";
+  public details: HeaderDetails = {
+    mainTitle: this.titlePage,
+    secondaryTitle: []
+  };
 
   // Initialization
   ngOnInit() {
@@ -50,12 +55,27 @@ export class HomeComponent implements OnInit {
         if (data && data.length > 0) {
 
           // Build the pieChart
-          this.totalJOs = Array.from(new Set(data.map((element: OlympicModel) => element.participations.map((element) => element.year)).flat())).length;
+          this.totalJOs = Array.from(new Set(data.map((element: OlympicDataModel) => element.participations.map((element) => element.year)).flat())).length;
           const countries: string[] = data.map((element) => element.country);
           this.totalCountries = countries.length;
           const medals = data.map((element) => element.participations.map((element) => (element.medalsCount)));
           const sumOfAllMedalsYears = medals.map((element) => element.reduce((acc, i) => acc + i, 0));
           this.pieChartObj.buildPieChart(countries, sumOfAllMedalsYears);
+        }
+
+        // Defined the details
+        this.details = {
+          mainTitle: this.titlePage,
+          secondaryTitle: [
+            {
+              title: "Number of countries",
+              value: this.totalCountries
+            },
+            {
+              title: "Number of JOs",
+              value: this.totalJOs
+            }
+          ]
         }
 
         // Stop the loader
