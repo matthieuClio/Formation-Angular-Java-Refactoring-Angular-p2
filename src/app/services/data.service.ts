@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 // Models
-import { OlympicModel } from '../models/olympic-data.model';
+import { OlympicDataModel } from '../models/olympic-data.model';
 
 // Delay used for test loader
 import { delay } from 'rxjs';
@@ -29,6 +29,6 @@ export class DataService {
 
   // Get Olympic data
   getOlympicData () {
-    return this.http.get<OlympicModel[]>(this.olympicUrl).pipe(delay(2500));
+    return this.http.get<OlympicDataModel[]>(this.olympicUrl).pipe(delay(2500));
   }
 }

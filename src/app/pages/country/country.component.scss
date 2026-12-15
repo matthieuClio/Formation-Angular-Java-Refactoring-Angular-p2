@@ -1,4 +1,3 @@
-
 .wrapper-container {
     display: flex;
     justify-content: center;
@@ -10,6 +9,11 @@
         text-align: center;
         color: gray;
     }
+}
+
+.button-return {
+    display: flex;
+    justify-content: center;
 }
 
 @media screen and (max-width: 1000px) {
