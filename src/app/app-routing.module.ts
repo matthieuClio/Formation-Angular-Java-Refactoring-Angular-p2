@@ -1,21 +1,17 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { HomeComponent } from './pages/home/home.component';
+import { DashboardPage } from './pages/home/dashboardPage.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
-import { CountryComponent } from "./pages/country/country.component";
-
-// Test
-import { BuildChartComponent } from './components/build-chart/build-chart.component';
-import { BuildPieChartComponent } from './components/build-pie-chart/build-pie-chart.component';
+import { CountryDetailPage } from "./pages/country/countryDetailPage.component";
 
 const routes: Routes = [
   {
     path: '',
-    component: HomeComponent,
+    component: DashboardPage,
   },
   {
     path : 'country/:countryName',
-    component : CountryComponent
+    component : CountryDetailPage
   },
   {
     path : 'not-found',

@@ -1,18 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { HeaderComponent } from './header.component';
 
-describe('HeaderComponent', () => {
-  let component: HeaderComponent;
-  let fixture: ComponentFixture<HeaderComponent>;
+import { CountryDetailPage } from "./countryDetailPage.component";
+
+describe('CountryDetailPage', () => {
+  let component: CountryDetailPage;
+  let fixture: ComponentFixture<CountryDetailPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HeaderComponent]
+      declarations: [ CountryDetailPage ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(HeaderComponent);
+    fixture = TestBed.createComponent(CountryDetailPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

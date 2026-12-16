@@ -19,10 +19,10 @@ import { HeaderDetails } from 'src/app/models/header-details.model';
 
 @Component({
   selector: 'app-home',
-  templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss']
+  templateUrl: './dashboardPage.component.html',
+  styleUrls: ['./dashboardPage.component.scss']
 })
-export class HomeComponent implements OnInit {
+export class DashboardPage implements OnInit {
   // Components
   // ...
   // BuildPieChartCompoenet - Get BuildPieChartComponent instance

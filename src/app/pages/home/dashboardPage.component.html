@@ -1,0 +1,16 @@
+  <!-- Loader component -->
+  @if (isLoading()) {
+    <app-loader></app-loader>
+  }
+
+<h2>Olympic games app</h2>
+
+<hr/>
+
+<div>
+  <!-- Header component -->
+  <app-header [details]="details" />
+
+  <!-- Pie chart component -->
+  <app-build-pie-chart></app-build-pie-chart>
+</div>
