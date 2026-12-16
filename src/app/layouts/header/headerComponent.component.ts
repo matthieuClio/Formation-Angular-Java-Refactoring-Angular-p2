@@ -8,8 +8,8 @@ import { HeaderDetails } from 'src/app/models/header-details.model';
   selector: 'app-header',
   standalone: true,
   imports: [],
-  templateUrl: './header.component.html',
-  styleUrl: './header.component.scss'
+  templateUrl: './headerComponent.component.html',
+  styleUrl: './headerComponent.component.scss'
 })
 export class HeaderComponent {
   public details = input.required<HeaderDetails>();

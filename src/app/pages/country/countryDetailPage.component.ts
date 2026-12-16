@@ -23,10 +23,10 @@ import { HeaderDetails } from 'src/app/models/header-details.model';
 
 @Component({
   selector: 'app-country',
-  templateUrl: './country.component.html',
-  styleUrls: ['./country.component.scss']
+  templateUrl: './countryDetailPage.component.html',
+  styleUrls: ['./countryDetailPage.component.scss']
 })
-export class CountryComponent implements OnInit {
+export class CountryDetailPage  implements OnInit {
   // Components
   // ...
   // Get BuildChartComponent instance
