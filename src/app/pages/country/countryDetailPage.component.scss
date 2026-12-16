@@ -2,7 +2,6 @@
     display: flex;
     justify-content: center;
 }
-
 .container {
     width: 50%;
     h2{
@@ -10,12 +9,12 @@
         color: gray;
     }
 }
-
 .button-return {
-    display: flex;
-    justify-content: center;
+    margin-top: 20px;
+    text-align: center;
 }
 
+/* For tablet and mobile version */
 @media screen and (max-width: 1000px) {
     .container {
         width: 100%;
