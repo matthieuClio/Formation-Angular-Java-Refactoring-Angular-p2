@@ -7,6 +7,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 // Http
 import { HttpErrorResponse } from '@angular/common/http';
 
+// Router
+// import { Router } from '@angular/router';
+
 // Components
 import { BuildPieChartComponent } from 'src/app/components/build-pie-chart/build-pie-chart.component';
 
@@ -33,6 +36,9 @@ export class DashboardPage implements OnInit {
   private dataServiceObj = inject(DataService);
   // Destroy observable
   private destroyRef = inject(DestroyRef);
+
+  // Router
+  // private router = inject(Router); 
 
   // Properties
   // ...
@@ -61,6 +67,26 @@ export class DashboardPage implements OnInit {
           const medals = data.map((element) => element.participations.map((element) => (element.medalsCount)));
           const sumOfAllMedalsYears = medals.map((element) => element.reduce((acc, i) => acc + i, 0));
           this.pieChartObj.buildPieChart(countries, sumOfAllMedalsYears);
+
+          // Errors management
+          // ...
+
+          // No totalJOs found
+          if (!this.totalJOs) {
+            this.error = 'No "Total JOs" given (Datas missing)';
+
+          // No totalCountries found
+          } else if (!this.totalCountries) {
+            this.error = 'No "Total Countries" given (Datas missing)';
+            
+          // No Countries found
+          } else if (!countries) {
+            this.error = 'No "Countries" given (Datas missing)';
+          
+          // No Sum Of All Medals Years found
+          } else if (!sumOfAllMedalsYears) {
+            this.error = 'No "Sum Of All Medals Years" given (Datas missing)';
+          }
         }
 
         // Defined the details
@@ -81,11 +107,19 @@ export class DashboardPage implements OnInit {
         // Stop the loader
         this.isLoading.set(false);
       },
+
       // Error management
       (error:HttpErrorResponse) => {
 
-        console.log(`erreur : ${error}`);
-        this.error = error.message
+        this.error = error.message;
+
+        // this.router.navigate(['/not-found'], {
+        //  state: {
+        //   errorMessageUser: 'Text',
+        //   errorMessage: error
+        //  } 
+        // });
+        // this.router.navigate(['not-found']);
 
         // Stop the loader
         this.isLoading.set(false);
