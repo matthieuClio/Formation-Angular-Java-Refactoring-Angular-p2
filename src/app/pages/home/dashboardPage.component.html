@@ -9,9 +9,7 @@
 
 <div>
   <!-- Error message -->
-  <div class="country-error-message">
-    {{ error && error }}
-  </div>
+  <app-error-message [errorMessage]="error" />
   
   <!-- Header component -->
   <app-header [details]="details" />
