@@ -29,6 +29,7 @@ export class DataService {
 
   // Get Olympic data
   getOlympicData () {
-    return this.http.get<OlympicDataModel[]>(this.olympicUrl).pipe(delay(2500));
+    return this.http.get<OlympicDataModel[]>(this.olympicUrl);
+    // return this.http.get<OlympicDataModel[]>(this.olympicUrl).pipe(delay(2500));
   }
 }
