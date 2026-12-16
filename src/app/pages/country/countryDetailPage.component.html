@@ -4,6 +4,11 @@
 }
 
 <div>
+  <!-- Error message -->
+  <div class="country-error-message">
+    {{ error && error }}
+  </div>
+
   <div>
     <!-- Header component -->
     <app-header [details]="details" />
@@ -12,13 +17,13 @@
   <div class="chart-container wrapper-container">
     <div class="container">
       <!-- Chart component -->
-      <app-build-chart></app-build-chart>
-
+      <app-build-chart />
+      
       <h2>Date</h2>
     </div>
   </div>
 
   <div class="button-return">
-    <app-button [buttonText]="buttonText"></app-button>
+    <app-button [buttonText]="buttonText" />
   </div>
 </div>

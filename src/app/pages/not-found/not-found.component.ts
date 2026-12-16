@@ -1,3 +1,4 @@
+// Angular
 import { Component } from '@angular/core';
 
 @Component({
@@ -7,6 +8,9 @@ import { Component } from '@angular/core';
 })
 export class NotFoundComponent {
 
-  constructor() { }
+  // Properties
+  // public errorMessageUser = history.state.errorMessageUser ?? 'No corresponding page found';
+  // public errorMessage = history.state.errorMessage ?? 'No corresponding page found';
 
+  public buttonText = "Return";
 }
