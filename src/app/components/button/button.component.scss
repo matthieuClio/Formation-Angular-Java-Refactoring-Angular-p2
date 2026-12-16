@@ -1,0 +1,12 @@
+.default-button {
+    background-color: gray;
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    border-radius: 7px;
+    
+    &:hover {
+        background-color: #0b868f;
+    }
+}

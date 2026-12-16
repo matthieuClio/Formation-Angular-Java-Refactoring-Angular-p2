@@ -46,6 +46,7 @@ export class CountryDetailPage  implements OnInit {
   public totalMedals: number = 0;
   public totalAthletes: number = 0;
   public error!: string;
+  public buttonText: string = 'Retour';
   public details: HeaderDetails = {
     mainTitle: this.titlePage,
     secondaryTitle: []
