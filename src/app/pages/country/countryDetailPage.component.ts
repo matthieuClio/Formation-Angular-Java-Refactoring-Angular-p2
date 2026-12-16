@@ -39,7 +39,7 @@ export class CountryDetailPage  implements OnInit {
   private destroyRef = inject(DestroyRef);
 
   // Router
-  private router = inject(Router);
+  // private router = inject(Router);
 
   // Properties
   // ...

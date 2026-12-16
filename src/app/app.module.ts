@@ -11,10 +11,11 @@ import { BuildChartComponent } from './components/build-chart/build-chart.compon
 import { LoaderComponent } from './components/loader/loader.component';
 import { HeaderComponent } from './layouts/header/headerComponent.component';
 import { ButtonComponent } from './components/button/button.component';
+import { ErrorMessageComponent } from './components/error-message/error-message.component';
 
 @NgModule({
   declarations: [AppComponent, DashboardPage, NotFoundComponent, CountryDetailPage],
-  imports: [BrowserModule, AppRoutingModule, BuildPieChartComponent, BuildChartComponent, LoaderComponent, HeaderComponent, ButtonComponent],
+  imports: [BrowserModule, AppRoutingModule, BuildPieChartComponent, BuildChartComponent, LoaderComponent, HeaderComponent, ButtonComponent, ErrorMessageComponent],
   providers: [provideHttpClient()],
   bootstrap: [AppComponent],
 })
