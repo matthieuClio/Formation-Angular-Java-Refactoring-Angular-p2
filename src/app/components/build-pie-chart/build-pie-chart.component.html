@@ -1,3 +1,19 @@
 <div class="pieChart-container">
-    <canvas id="DashboardPieChart">{{ pieChart }}</canvas>
+    <section aria-labelledby="pie-chart-title" class="pie-chart-section">
+        <h2 id="pie-chart-title">Chart showing Medals per Country</h2>
+
+        <p id="pie-chart-description">
+            This pie chart represents the total number of medals
+            won by each country during the Olympic Games.
+            Select a country in the chart to view its details.
+        </p>
+
+        <canvas id="DashboardPieChart" 
+        role="img" 
+        aria-labelledby="pie-chart-title"
+        aria-describedby="pie-chart-description"
+        >
+            {{ pieChart }}
+        </canvas>
+    </section>
 </div>

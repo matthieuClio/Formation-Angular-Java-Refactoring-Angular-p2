@@ -8,7 +8,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
 
 // Router
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 
 // Components
 import { BuildChartComponent } from 'src/app/components/build-chart/build-chart.component';
@@ -37,9 +37,6 @@ export class CountryDetailPage  implements OnInit {
   private dataServiceObj = inject(DataService);
   // Destroy observable
   private destroyRef = inject(DestroyRef);
-
-  // Router
-  // private router = inject(Router);
 
   // Properties
   // ...
