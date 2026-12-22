@@ -7,10 +7,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./not-found.component.scss']
 })
 export class NotFoundComponent {
-
-  // Properties
-  // public errorMessageUser = history.state.errorMessageUser ?? 'No corresponding page found';
-  // public errorMessage = history.state.errorMessage ?? 'No corresponding page found';
-
   public buttonText = "Return";
 }

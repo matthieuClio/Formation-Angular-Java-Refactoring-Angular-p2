@@ -47,8 +47,8 @@ export class CountryDetailPage  implements OnInit {
   public totalAthletes: number = 0;
   public error!: string;
   public buttonText: string = 'Return';
-  private medals!: string[];
-  private years!: number[];
+  private medals: string[] = [];
+  private years: number[] = [];
   public details: HeaderDetails = {
     mainTitle: this.titlePage,
     secondaryTitle: []
@@ -89,23 +89,23 @@ export class CountryDetailPage  implements OnInit {
             this.error = 'ID invalid, the country was not find with the country name given';
 
           // No totalEntries found
-          } else if (!this.totalEntries) {
+          } else if (this.totalEntries === 0) {
             this.error = 'No "Number of entries" given (Datas missing)';
 
           // No totalMedals found
-          } else if (!this.totalMedals) {
+          } else if (this.totalMedals === 0) {
             this.error = 'No "Total Medals" given (Datas missing)';
 
           // No totalAthletes found
-          } else if (!this.totalAthletes) {
+          } else if (this.totalAthletes === 0) {
             this.error = 'No "Total Athletes" given (Datas missing)';
 
           // No years found
-          } else if (!this.years) {
+          } else if (this.years.length === 0) {
             this.error = 'No years given (Datas missing)';
 
           // No medals found
-          } else if (!this.medals) {
+          } else if (this.medals.length === 0) {
             this.error = 'No medals given (Datas missing)';
           }
         }
@@ -135,13 +135,6 @@ export class CountryDetailPage  implements OnInit {
       // Error management
       (error: HttpErrorResponse) => {
         this.error = error.message;
-        // this.router.navigate(['not-found', {
-        //   state: {
-        //     errorMessageUser: this.error,
-        //     errorMessage: error
-        //   }
-        // }]);
-        // this.router.navigate(['not-found']);
 
         this.isLoading.set(false);
       }
