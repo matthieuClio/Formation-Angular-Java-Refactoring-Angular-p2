@@ -1,35 +1,27 @@
 # Informations
 
-## Deux pages principales :
-Dashboard (page d'accueil) - Route par défaut :
-(1) Présentera le contexte de l’application.
-(2) Contiendra un graphique (type “bar” ou “pie”, comme vous pouvez le voir dans le 
-design sur Figma).
-(3) Ce graphique permettra la visualisation du nombre de médailles pour chaque pays, toutes 
-années confondues. Pour pouvoir présenter ce graphique, l’affichage de la page d’accueil 
-devra automatiquement déclencher la récupération des données nécessaires. 
-(4)En cliquant sur un des pays, l'utilisateur sera redirigé vers une page “détail” à propos de 
-ce pays.
+## Two main pages :
+Dashboard page (home page) - Default route:
+(1) Will present the application's context.
+(2) Will contain a chart (bar or pie chart, as shown in the Figma design).
+(3) This chart will visualize the number of medals for each country, across all years.
+To display this chart, the home page must automatically trigger the retrieval of the necessary data.
+(4) Clicking on a country will redirect the user to a "details" page for that country.
 
-Page détail pays :
-(1) Lors de son affichage, cette page devra automatiquement récupérer les données propres 
-au pays sélectionné par l’utilisateur.
-(2) Cette page devra ensuite afficher les données relatives à ce pays : - 
-nombre de participations aux JOs ; - - 
-nombre total de médailles obtenues ; 
-nombre total d'athlètes présentés aux JOs.
-(3) Pour finir, un nouveau graphique (de type “line” ou “bar”) devra permettre à l’utilisateur 
-de visualiser sur cette page le nombre de médailles obtenues par le pays au cours de 
-chaque édition des Jeux olympiques.
-(4) Il sera bien entendu essentiel de pouvoir retourner à la page d'accueil depuis cette page. 
-Aussi, l’utilisateur peut saisir dans l’URL le pays dont il souhaite connaître les détails. Il 
-faut donc vérifier que le pays existe.
+Country detail page:
+(1) When loaded, this page must automatically retrieve data specific to the country selected by the user.
+(2) The page must then display data for that country, including: 
+- the number of times it has participated in the Olympic Games; 
+- the total number of medals won; 
+- the total number of athletes sent to the Olympic Games.
+(3) Finally, a chart (either a line or bar graph) must be included, allowing the user to visualize the number of medals won by the country in each edition of the Olympic Games.
+(4) It must, of course, be possible to return to the home page from this page. Additionally, since users may specify a country directly via the URL, the system must verify that the requested country exists.
 
-## Modifications
-### Navigation fluide
-### UI responsive
+## Changes
+### Smooth navigation
+### Responsive UI
 
-### Interface TypeScript - src/app/models/ :
+### TypeScript interface - src/app/models/ :
 export interface Participation { 
     id: number, 
     year: number, 
@@ -42,106 +34,97 @@ export interface Olympic {
     country: string, 
     participations: Participation[] 
 }
-### DataService dans src/app/services/data.service.ts 
+### DataService iun src/app/services/data.service.ts 
 
-### HeaderComponent (composant réutilisable) :
-On constate que la page d’accueil et la page de détails d’un pays ont une structure 
-d’en-tête similaire.  
-● on a toujours le titre de la page et l’affichage d’indicateurs propres à chaque page, 
-un indicateur étant caractérisé par un libellé et une valeur.  
-● créer donc un composant HeaderComponent réutilisable qui affiche un titre et 
-itère sur une liste d’indicateurs pour les afficher (pour chaque indicateur, le 
-composant affiche le libellé et la valeur).
+### HeaderComponent (reusable composant) :
+It can be observed that the home page and the country details page share a similar header structure.  
+● Both include a page title and a set of indicators specific to each page, with each indicator consisting of a label and a value.  
+● Therefore, create a reusable `HeaderComponent` that displays a title and iterates through a list of indicators to render them (for each indicator, the component displays its label and value).
 
-### DashboardPage (page conteneur) 
-● utiliser le composant réutilisable HeaderComponent développé précédemment : 
-titre de la page + KPIs (nombre de pays, nombre de JOs) 
-● ajouter un pie chart qui représente les pays 
+### DashboardPage (container page) 
+● use the reusable HeaderComponent developed previously: 
+page title + KPIs (number of countries, number of Olympic Games) 
+● add a pie chart representing the countries
 
-### CountryDetailPage (page conteneur) 
-● utiliser un composant réutilisable HeaderComponent développé 
-précédemment (titre de la page contenant le nom du pays + KPIs : participations, 
-athlètes, total) 
-● une graphique ligne/aire par année
+### CountryDetailPage (container page) 
+● use a previously developed reusable component, `HeaderComponent` (page title containing the country name + KPIs: participations, athletes, total) 
+● a line/area chart by year
 
-### Règles d’affichage 
-● Totals = gold + silver + bronze 
-● Tri libre (alphabétique ou par total), mais cohérent Dashboard ↔ Détail 
-● Cliquer un élément du graphe Dashboard → /country/:id 
-● Bouton « Retour » sur la page détail (routerLink="/")
+### Display rules 
+● Totals = gold + silver + bronze
+● Flexible sorting (alphabetical or by total), with consistency between the dashboard and the detail view
+● Clicking an element in the dashboard graph navigates to `/country/:id`
+● "Back" button on the detail page (`routerLink="/"`)
 
-### États, accessibilité & responsive 
-● Loading : squelettes simples (boîtes grises) ou spinner 
-● Empty : message « Aucune donnée » 
-● Error : message clair + bouton retour 
-● Responsive : 
-○ Desktop ≥ 1200px : 12 colonnes, contenus côte à côte 
-○ Tablette ~ 768–1199px : 8 colonnes, graphe pleine largeur 
-○ Mobile ≤ 767px : 4 colonnes, pile verticale 
-● A11y : contrastes AA, focus visibles, aria-label sur boutons/icônes, descriptions 
-textuelles pour les graphes
+### Stats, acceaccessibility & responsive
+● Loading: simple skeletons (gray boxes) or a spinner 
+● Empty: "No data" message 
+● Error: clear message + back button 
+● Responsive: 
+○ Desktop ≥ 1200px: 12 columns, content side-by-side 
+○ Tablet ~ 768–1199px: 8 columns, full-width graph 
+○ Mobile ≤ 767px: 4 columns, vertical stack 
+● A11y: AA-level contrast, visible focus states, `aria-label` attributes on buttons/icons, text descriptions for graphs
 
-## Résultat attendu
-Graphiques (barres pour totaux ; ligne/aires pour évolution)
-Tri/sélection simple et navigation par clic
-Gestion des états : loading, empty, error (au minimum visuels) 
-Accessibilité de base (contraste, focus visibles, ARIA simples) 
+## Expected result
+Charts (bar charts for totals; line/area charts for trends)
+Simple sorting/filtering and click-based navigation
+State management: loading, empty, error (at a minimum, visual indicators)
+Basic accessibility (contrast, visible focus states, simple ARIA attributes)
 
-## Hors périmètre
-Authentification, rôles 
-● Édition/saisie des données 
-● Persistance réelle côté serveur
+## Outside the scope
+Authentication, roles 
+● Data entry/editing 
+● Actual server-side persistence
 
-## Contraintes non fonctionnelles 
-● Style : cohérent, sobre (utilisez CSS/SCSS fournis par le starter ou Angular styles 
-par défaut) 
-● Code : pas de any, factorisation des constantes, fichiers < 300 lignes idéalement 
-● Git : commits atomiques et messages clairs (feat, fix, refactor, docs)
+## Non-functional constraints
+● Style: consistent, understated (use the CSS/SCSS provided by the starter or default Angular styles)
+● Code: no `any` types, extract constants, files ideally under 300 lines
+● Git: atomic commits with clear messages (feat, fix, refactor, docs)
 
-## Critères d’acceptation (check‑list) 
-● ng serve OK sans erreur 
-● / affiche un graphe fonctionnel des pays et totaux 
-● Clic pays → /country/:id 
-● /country/:id affiche KPI + évolution 
-● Gestion d’ID invalide → message d’erreur/redirect 
-● Responsive testé (desktop/tablette/mobile) 
-● DataService centralise toutes les données (zéro tableau en dur dans les 
-composants) 
-● Types TS définis (interfaces) 
-● README.md documente installation/structure/décisions 
-● ARCHITECTURE.md présent et compréhensible
+## Acceptance criteria (checklist)
+● `ng serve` runs without errors 
+● `/` displays a functional graph of countries and totals 
+● Clicking a country navigates to `/country/:id` 
+● `/country/:id` displays KPIs and trends 
+● Invalid IDs are handled (via error message or redirect) 
+● Responsive design tested (desktop/tablet/mobile) 
+● `DataService` centralizes all data (no hardcoded arrays in components) 
+● TypeScript types defined (interfaces) 
+● `README.md` documents installation, structure, and design decisions 
+● `ARCHITECTURE.md` is included and easy to understand
 
-# Proposition d'arborescence
+# Proposed structure
 -> src
     -> app
-        -> pages (Il servira à regrouper les différentes pages du site).
-        -> services (Il servira à séparer les différents services comme les appels API et autres, des composants ou des pages).
-        -> components (Permettra de pouvoir réutiliser dans les différentes pages certaines fonctionnalités).
-        -> layouts (mise en page réutilisable, par exemple un header ou un footer).
+        -> pages (It will be used to group together the various pages of the site.)
+        -> services (It will serve to separate various services—such as API calls and the like—from components or pages.)
+        -> components (Will allow certain features to be reused across different pages.)
+        -> layouts (reusable layout element, for example a header or a footer).
 
-# Evolution de l'arborescence 
+# Evolution of the tree structure 
 -> src
     -> app
         -> pages
-            -> country (page country)
-            -> home (page home)
+            -> country (Country page)
+            -> home (Home page)
         -> services
-            -> data (récupère les données)
+            -> data (get data)
         -> components
-            -> build-chart (génère un graphique linéaire)
-            -> build-pie-chart (génère un graphique circulaire)
-        -> models (emplacement où se trouveront les types et interfaces)
-            -> olympic-data (explique le type de données récupérés)
+            -> build-chart (generates a line graph)
+            -> build-pie-chart (generates a pie chart)
+        -> models (location where the types and interfaces will be placed)
+            -> olympic-data (explains the type of data retrieved)
 
-# Mauvaises pratiques
+# Bad practices finded
 
 ## Architecture - 1
-Il semble ne pas y avoir de design pattern bien défini.
+There does not appear to be a well-defined design pattern.
 
 ## Service - 2
-Les éléments comme les appels HTTP doivent être dans des services.
+Elements such as HTTP calls should be placed in services.
 
-Actuellement, il se trouve dans le component home :
+Currently, it is located in the home component:
 export class HomeComponent implements OnInit {
     ...
     ...
@@ -167,20 +150,20 @@ export class HomeComponent implements OnInit {
 }
 
 ## Composant - 3
-Les composants doivent être placés dans un dossier component de manière à pourvoir les réutiliser dans d'autres pages.
-Actuellement, arborescence est la suivante :
+Components should be placed in a `component` folder so that they can be reused on other pages.
+Currently, the directory structure is as follows:
 Pages :
 -> country
 -> home
 -> not-found
 
 ## Layout - 4
-Il n'y a pas de layout pour les différentes pages.
+There is no layout for the different pages.
 
-## Ecriture - 5
-Manque de commentaire (aucun commentaire dans le code actuel).
-TypeScript : trop de any ; Exemple : this.totalJOs = Array.from(new Set(data.map((i: any) => i.participations.map((f: any) => f.year)).flat())).length;
-console.log() dans la version final ; Exemple : console.log(`Liste des données : ${JSON.stringify(data)}`);
+## Writing - 5
+Lack of comments (no comments in the current code).
+TypeScript: excessive use of `any`; Example: `this.totalJOs = Array.from(new Set(data.map((i: any) => i.participations.map((f: any) => f.year)).flat())).length;`
+`console.log()` statements in the final version; Example: `console.log(\`List of data: ${JSON.stringify(data)}\`);`
 
-## Structure html - 6
-Avoir une structure permettant d'intégrer le côté responsive plus facilement.
+## HTML structure - 6
+Having a structure that makes it easier to incorporate responsiveness.
