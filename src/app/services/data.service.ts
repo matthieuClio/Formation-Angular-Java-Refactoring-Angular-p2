@@ -2,13 +2,13 @@
 import { Injectable } from '@angular/core';
 
 // Http
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 
 // Models
 import { OlympicDataModel } from '../models/olympic-data.model';
 
 // Delay used for test loader
-import { delay, throwError } from 'rxjs';
+// import { delay, throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -32,13 +32,4 @@ export class DataService {
     return this.http.get<OlympicDataModel[]>(this.olympicUrl);
     // return this.http.get<OlympicDataModel[]>(this.olympicUrl).pipe(delay(2500));
   }
-
-  // getOlympicDataErrorTest () {
-  //   return throwError(() => new HttpErrorResponse({
-  //     status: 500,
-  //     statusText: 'Internal Server Error',
-  //     error: 'Erreur simulé'
-  //   }));
-  //   return this.http.get<OlympicDataModel[]>(this.olympicUrl);
-  // }
 }

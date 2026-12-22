@@ -4,5 +4,5 @@ export interface HeaderDetails {
   {
     title: string,
     value: number
-  }[]
+  }[];
 }

@@ -56,7 +56,7 @@ export class DashboardPage implements OnInit {
 
           // Build the pieChart
           // ...
-          console.log(data);
+
           // Define totalJos
           this.totalJOs = Array.from(new Set(data.map((element: OlympicDataModel) => element.participations.map((participation) => participation.year)).flat())).length;
 
@@ -91,7 +91,7 @@ export class DashboardPage implements OnInit {
             this.error = 'No "Countries" given (Datas missing)';
           
           // No Sum Of All Medals Years found
-          } else if (!sumOfAllMedalsYears) {
+          } else if (sumOfAllMedalsYears.length === 0) {
             this.error = 'No "Sum Of All Medals Years" given (Datas missing)';
           }
         }
@@ -119,14 +119,6 @@ export class DashboardPage implements OnInit {
       (error:HttpErrorResponse) => {
 
         this.error = error.message;
-
-        // this.router.navigate(['/not-found'], {
-        //  state: {
-        //   errorMessageUser: 'Text',
-        //   errorMessage: error
-        //  } 
-        // });
-        // this.router.navigate(['not-found']);
 
         // Stop the loader
         this.isLoading.set(false);
