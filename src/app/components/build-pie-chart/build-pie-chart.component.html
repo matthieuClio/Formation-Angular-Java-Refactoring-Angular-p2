@@ -1,17 +1,53 @@
-<div class="pieChart-container">
+<div class="pie-chart-container">
     <section aria-labelledby="pie-chart-title" class="pie-chart-section">
-        <h2 id="pie-chart-title">Chart showing Medals per Country</h2>
+        <!-- Title -->
+        <h2 id="pie-chart-title">Pie chart showing Medals per Country</h2>
 
-        <p id="pie-chart-description">
+        <!-- Describe -->
+        <p id="pie-chart-describe">
             This pie chart represents the total number of medals
             won by each country during the Olympic Games.
             Select a country in the chart to view its details.
         </p>
 
+        <!-- Table -->
+        <table class="pie-chart-table">
+
+            <!-- Thead -->
+            <thead class="pie-chart-table__thead">
+                <tr class="pie-chart-table__thead__tr">
+                    <th class="pie-chart-table__thead__tr__country">
+                        Country
+                    </th>
+                    <th class="pie-chart-table__thead__tr__medals">
+                        Medals
+                    </th>
+                </tr>
+            </thead>
+
+            <!-- Tbody -->
+            <tbody class="pie-chart-table__tbody">
+                @for (element of chartData; track element.country) {
+                    <tr class="pie-chart-table__tbody__tr">
+                        <td class="pie-chart-table__tbody__tr__country">
+                            <a [routerLink]="['/country', element.country]">
+                                {{ element.country }}
+                            </a>
+                        </td>
+
+                        <td class="pie-chart-table__tbody__tr__medals">
+                            {{ element.medals }}
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        
+
         <canvas id="DashboardPieChart" 
         role="img" 
         aria-labelledby="pie-chart-title"
-        aria-describedby="pie-chart-description"
+        aria-describedby="pie-chart-describe"
         >
             {{ pieChart }}
         </canvas>
