@@ -1,22 +1,8 @@
-.wrapper-container {
-    display: flex;
-    justify-content: center;
-}
-.container {
-    width: 50%;
-    h2{
-        text-align: center;
-        color: gray;
-    }
+.country-detail-title {
+    text-align: center;
+    color: gray;
 }
 .button-return {
-    margin-top: 20px;
+    margin: 20px 0 40px 0;
     text-align: center;
-}
-
-/* For tablet and mobile version */
-@media screen and (max-width: 1000px) {
-    .container {
-        width: 100%;
-    }
 }

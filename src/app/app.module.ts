@@ -15,7 +15,16 @@ import { ErrorMessageComponent } from './components/error-message/error-message.
 
 @NgModule({
   declarations: [AppComponent, DashboardPage, NotFoundComponent, CountryDetailPage],
-  imports: [BrowserModule, AppRoutingModule, BuildPieChartComponent, BuildChartComponent, LoaderComponent, HeaderComponent, ButtonComponent, ErrorMessageComponent],
+  imports: [
+    BrowserModule, 
+    AppRoutingModule, 
+    BuildPieChartComponent, 
+    BuildChartComponent, 
+    LoaderComponent, 
+    HeaderComponent, 
+    ButtonComponent, 
+    ErrorMessageComponent
+  ],
   providers: [provideHttpClient()],
   bootstrap: [AppComponent],
 })

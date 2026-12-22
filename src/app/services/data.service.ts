@@ -29,11 +29,6 @@ export class DataService {
 
   // Get Olympic data
   getOlympicData () {
-    // return throwError(() => new HttpErrorResponse({
-    //   status: 500,
-    //   statusText: 'Internal Server Error',
-    //   error: 'Erreur simulé'
-    // }));
     return this.http.get<OlympicDataModel[]>(this.olympicUrl);
     // return this.http.get<OlympicDataModel[]>(this.olympicUrl).pipe(delay(2500));
   }

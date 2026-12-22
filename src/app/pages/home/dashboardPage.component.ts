@@ -7,9 +7,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 // Http
 import { HttpErrorResponse } from '@angular/common/http';
 
-// Router
-// import { Router } from '@angular/router';
-
 // Components
 import { BuildPieChartComponent } from 'src/app/components/build-pie-chart/build-pie-chart.component';
 
@@ -37,9 +34,6 @@ export class DashboardPage implements OnInit {
   // Destroy observable
   private destroyRef = inject(DestroyRef);
 
-  // Router
-  // private router = inject(Router); 
-
   // Properties
   // ...
   public isLoading = signal(true); // For control the loader
@@ -61,26 +55,39 @@ export class DashboardPage implements OnInit {
         if (data && data.length > 0) {
 
           // Build the pieChart
-          this.totalJOs = Array.from(new Set(data.map((element: OlympicDataModel) => element.participations.map((element) => element.year)).flat())).length;
+          // ...
+          console.log(data);
+          // Define totalJos
+          this.totalJOs = Array.from(new Set(data.map((element: OlympicDataModel) => element.participations.map((participation) => participation.year)).flat())).length;
+
+          // Define countries
           const countries: string[] = data.map((element) => element.country);
+          
+          // Define country number
           this.totalCountries = countries.length;
-          const medals = data.map((element) => element.participations.map((element) => (element.medalsCount)));
-          const sumOfAllMedalsYears = medals.map((element) => element.reduce((acc, i) => acc + i, 0));
+          
+          // Define medals
+          const medals = data.map((element) => element.participations.map((participation) => (participation.medalsCount)));
+          
+          // Define the number of all medals
+          const sumOfAllMedalsYears = medals.map((medal) => medal.reduce((acc, i) => acc + i, 0));
+          
+          // Build the pie chart
           this.pieChartObj.buildPieChart(countries, sumOfAllMedalsYears);
 
           // Errors management
           // ...
 
           // No totalJOs found
-          if (!this.totalJOs) {
+          if (this.totalJOs === 0) {
             this.error = 'No "Total JOs" given (Datas missing)';
 
           // No totalCountries found
-          } else if (!this.totalCountries) {
+          } else if (this.totalCountries === 0) {
             this.error = 'No "Total Countries" given (Datas missing)';
             
           // No Countries found
-          } else if (!countries) {
+          } else if (countries.length === 0) {
             this.error = 'No "Countries" given (Datas missing)';
           
           // No Sum Of All Medals Years found

@@ -1,7 +1,7 @@
 // Angular
 import { Component } from '@angular/core';
 // Router
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 // Chart
 import Chart from 'chart.js/auto';
@@ -9,19 +9,30 @@ import Chart from 'chart.js/auto';
 @Component({
   selector: 'app-build-pie-chart',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './build-pie-chart.component.html',
   styleUrl: './build-pie-chart.component.scss'
 })
 export class BuildPieChartComponent {
   // Properties
   public pieChart!: Chart<"pie", number[], string>;
+  public chartData: { country: string, medals: number }[] = [];
 
   // Constructor
   constructor (private router: Router) {}
 
   // Generate Pie Chart
   buildPieChart(countries: string[], sumOfAllMedalsYears: number[]) {
+    
+    // Define datas, associate countries and sumOfAllMedalsYears
+    this.chartData = countries.map((element, index) => (
+      {
+        country: element,
+        medals: sumOfAllMedalsYears[index]
+      }
+    ));
+
+    // Build the Pie Chart
     const pieChart = new Chart("DashboardPieChart", {
       type: 'pie',
       data: {
