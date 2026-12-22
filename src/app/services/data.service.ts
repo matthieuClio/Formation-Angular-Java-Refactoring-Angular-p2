@@ -18,9 +18,6 @@ export class DataService {
   // Atributes
   private http: HttpClient;
   private olympicUrl = './assets/mock/olympic.json';
-  public totalJOs: number = 0;
-  public totalCountries: number = 0;
-  public error!:string;
 
   // Constructor
   constructor(http: HttpClient) {

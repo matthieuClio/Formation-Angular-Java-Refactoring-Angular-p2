@@ -40,16 +40,16 @@ export class CountryDetailPage  implements OnInit {
 
   // Properties
   // ...
-  public isLoading = signal(true);
-  public titlePage: string | undefined = '';
-  public totalEntries= 0;
-  public totalMedals: number = 0;
-  public totalAthletes: number = 0;
-  public error!: string;
-  public buttonText: string = 'Return';
+  protected isLoading = signal(true);
+  private titlePage: string | undefined = '';
+  private totalEntries= 0;
+  private totalMedals: number = 0;
+  private totalAthletes: number = 0;
+  protected error!: string;
+  protected buttonText: string = 'Return';
   private medals: string[] = [];
   private years: number[] = [];
-  public details: HeaderDetails = {
+  protected details: HeaderDetails = {
     mainTitle: this.titlePage,
     secondaryTitle: []
   };
