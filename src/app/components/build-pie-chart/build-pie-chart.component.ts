@@ -15,8 +15,8 @@ import Chart from 'chart.js/auto';
 })
 export class BuildPieChartComponent {
   // Properties
-  public pieChart!: Chart<"pie", number[], string>;
-  public chartData: { country: string, medals: number }[] = [];
+  protected pieChart!: Chart<"pie", number[], string>;
+  protected chartData: { country: string, medals: number }[] = [];
 
   // Constructor
   constructor (private router: Router) {}

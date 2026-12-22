@@ -36,12 +36,12 @@ export class DashboardPage implements OnInit {
 
   // Properties
   // ...
-  public isLoading = signal(true); // For control the loader
+  protected isLoading = signal(true); // For control the loader
   private totalCountries: number = 0;
   private totalJOs: number = 0;
-  public error!:string;
+  protected error!:string;
   private titlePage: string = "Medals per Country";
-  public details: HeaderDetails = {
+  protected details: HeaderDetails = {
     mainTitle: this.titlePage,
     secondaryTitle: []
   };

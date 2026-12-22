@@ -13,7 +13,7 @@ import Chart from 'chart.js/auto';
 })
 export class BuildChartComponent {
   // Properties
-  public lineChart!: Chart<"line", string[], number>;
+  protected lineChart!: Chart<"line", string[], number>;
   
   // Generate Chart
   buildChart(years: number[], medals: string[]) {
