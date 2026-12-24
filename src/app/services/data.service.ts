@@ -8,7 +8,7 @@ import { HttpClient } from '@angular/common/http';
 import { OlympicDataModel } from '../models/olympic-data.model';
 
 // Delay used for test loader
-// import { delay, throwError } from 'rxjs';
+// import { delay } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'

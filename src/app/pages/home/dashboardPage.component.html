@@ -1,13 +1,13 @@
-  <!-- Loader component -->
-  @if (isLoading()) {
-    <app-loader></app-loader>
-  }
+<!-- Loader component -->
+@if (isLoading()) {
+  <app-loader></app-loader>
+}
 
-<h1 class="dashboard-main-title">Olympic games app</h1>
-<hr/>
+<!-- Menu component -->
+<app-menu />
 
 <div>
-  <!-- Error message -->
+  <!-- Error message component -->
   <app-error-message [errorMessage]="error" />
   
   <!-- Header component -->

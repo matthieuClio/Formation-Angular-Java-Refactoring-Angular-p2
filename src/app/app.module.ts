@@ -12,6 +12,7 @@ import { LoaderComponent } from './components/loader/loader.component';
 import { HeaderComponent } from './layouts/header/headerComponent.component';
 import { ButtonComponent } from './components/button/button.component';
 import { ErrorMessageComponent } from './components/error-message/error-message.component';
+import { MenuComponent } from './layouts/menu/menu.component';
 
 @NgModule({
   declarations: [AppComponent, DashboardPage, NotFoundComponent, CountryDetailPage],
@@ -23,7 +24,8 @@ import { ErrorMessageComponent } from './components/error-message/error-message.
     LoaderComponent, 
     HeaderComponent, 
     ButtonComponent, 
-    ErrorMessageComponent
+    ErrorMessageComponent,
+    MenuComponent
   ],
   providers: [provideHttpClient()],
   bootstrap: [AppComponent],
