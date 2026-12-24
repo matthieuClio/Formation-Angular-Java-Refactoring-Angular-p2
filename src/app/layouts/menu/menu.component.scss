@@ -1,0 +1,18 @@
+.dashboard-main-title {
+    margin-left: 20px;
+}
+
+// Tablet version
+@media screen and (min-width:768px) and (max-width:992px) {
+    .dashboard-main-title {
+        text-align: center;
+        margin-left: 0;
+    }
+}
+// Mobile version
+@media screen and (max-width: 767px) {
+    .dashboard-main-title {
+        text-align: center;
+        margin-left: 0;
+    }
+}
